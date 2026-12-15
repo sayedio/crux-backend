@@ -26,7 +26,6 @@
     "user:super-admin": "tsx scripts/create-super-admin.ts"
   },
   "dependencies": {
-    "@asteasolutions/zod-to-openapi": "9.2.0",
     "@date-fns/tz": "1.5.0",
     "@scalar/express-api-reference": "0.10.48",
     "argon2": "0.45.3",

@@ -5,6 +5,7 @@ import express, { type Express } from 'express';
 import helmet from 'helmet';
 import { API_PREFIX, LIMITS } from '@/config/constants';
 import { corsOrigins, env } from '@/config/env';
+import { createDocsRouter } from '@/docs/docs.routes';
 import { csrfProtection } from '@/middlewares/csrf-protection';
 import { errorHandler } from '@/middlewares/error-handler';
 import { ensureDb } from '@/middlewares/ensure-db';
@@ -31,6 +32,8 @@ export function createApp(options: CreateAppOptions = {}): Express {
 
   app.use(requestId);
   app.use(httpLogger);
+  // API reference: public, needs its own (more permissive) CSP, so it is mounted before the global helmet.
+  if (env.API_DOCS_ENABLED) app.use('/api/docs', createDocsRouter());
   app.use(helmet());
   app.use(
     cors({

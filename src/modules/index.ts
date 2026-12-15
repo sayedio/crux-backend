@@ -13,7 +13,7 @@ export interface ModuleDefinition {
 }
 
 /** Adding a feature = new module folder + one line here. */
-const modules: ModuleDefinition[] = [
+export const modules: ModuleDefinition[] = [
   { path: '/auth', router: authRoutes },
   { path: '/users', router: userRoutes },
   { path: '/taxonomies', router: taxonomyRoutes },
