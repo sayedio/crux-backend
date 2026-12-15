@@ -1,0 +1,359 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1720 1420" width="1720" height="1420" role="img" aria-labelledby="title desc">
+<title id="title">Doctor Tracker: entity relationship diagram</title>
+<desc id="desc">MongoDB collections users, sessions, auditlogs, doctors, assignments, patients, taxonomies and counters, with their fields and relationships. Doctors and patients relate many-to-many through assignments.</desc>
+<style>
+  text { font-family: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  .h1 { font-size: 30px; font-weight: 750; fill: #18202B; }
+  .h2 { font-size: 15px; fill: #5A6576; }
+  .t { font-size: 17px; font-weight: 700; fill: #fff; }
+  .st { font-size: 12px; fill: #fff; opacity: .85; }
+  .k { font-size: 11px; font-weight: 800; }
+  .f { font-size: 13.5px; fill: #18202B; }
+  .ty { font-size: 12px; fill: #5A6576; }
+  .c { font-size: 12.5px; font-weight: 700; fill: #18202B; }
+  .el { font-size: 12px; fill: #5A6576; paint-order: stroke; stroke: #F3F5F8; stroke-width: 5px; }
+  .lh { font-size: 15px; font-weight: 700; fill: #18202B; }
+  .lg { font-size: 13px; fill: #5A6576; }
+</style>
+<rect width="100%" height="100%" fill="#F3F5F8"/>
+<text x="40" y="52" class="h1">Doctor Tracker: data model</text>
+<text x="40" y="78" class="h2">Eight MongoDB collections, modelled with Mongoose 9. Doctors and patients are many-to-many through assignments.</text>
+<path d="M695 200 L575 200" fill="none" stroke="#8A94A5" stroke-width="1.6"/><text x="681" y="194" class="c" text-anchor="end">1</text><text x="589" y="194" class="c" text-anchor="start">0..N</text><text x="635" y="192" class="el" text-anchor="middle">authenticates via</text>
+<path d="M1025 200 L1145 200" fill="none" stroke="#8A94A5" stroke-width="1.6"/><text x="1039" y="194" class="c" text-anchor="start">1</text><text x="1131" y="194" class="c" text-anchor="end">0..N</text><text x="1085" y="192" class="el" text-anchor="middle">performs</text>
+<path d="M370 760 L695 760" fill="none" stroke="#8A94A5" stroke-width="1.6"/><text x="384" y="754" class="c" text-anchor="start">1</text><text x="681" y="754" class="c" text-anchor="end">0..N</text><text x="532.5" y="752" class="el" text-anchor="middle">doctorId</text>
+<path d="M1350 760 L1025 760" fill="none" stroke="#8A94A5" stroke-width="1.6"/><text x="1336" y="754" class="c" text-anchor="end">1</text><text x="1039" y="754" class="c" text-anchor="start">0..N</text><text x="1187.5" y="752" class="el" text-anchor="middle">patientId</text>
+<path d="M815 452 L815 620" fill="none" stroke="#8A94A5" stroke-width="1.6"/><text x="823" y="468" class="c" text-anchor="start">1</text><text x="823" y="604" class="c" text-anchor="start">0..N</text><text x="905" y="545" class="el" text-anchor="middle">assignedBy / endedBy</text>
+<path d="M370 590 L1350 590" fill="none" stroke="#8A94A5" stroke-width="1.6" stroke-dasharray="6 5"/><text x="384" y="584" class="c" text-anchor="start">0..N</text><text x="1336" y="584" class="c" text-anchor="end">0..10</text><text x="860" y="582" class="el" text-anchor="middle">patients.doctorIds[]: denormalized cache of ACTIVE assignments</text>
+<path d="M695 1100 L205 1100 L205 990" fill="none" stroke="#8A94A5" stroke-width="1.6"/><text x="681" y="1094" class="c" text-anchor="end">1</text><text x="213" y="1006" class="c" text-anchor="start">0..N</text><text x="470" y="1092" class="el" text-anchor="middle">specialization = key</text>
+<path d="M1025 1100 L1350 1100" fill="none" stroke="#8A94A5" stroke-width="1.6"/><text x="1039" y="1094" class="c" text-anchor="start">1</text><text x="1336" y="1094" class="c" text-anchor="end">0..N</text><text x="1187.5" y="1092" class="el" text-anchor="middle">condition = key</text>
+<g>
+  <rect x="695" y="110" width="330" height="342" rx="12" fill="#FFFFFF" stroke="#DCE1E8"/>
+  <path d="M695 122 a12 12 0 0 1 12 -12 h306 a12 12 0 0 1 12 12 v34 h-330 z" fill="#18202B"/>
+  <text x="711" y="131" class="t">users</text>
+  <text x="711" y="147" class="st">Portal accounts</text>
+  <text x="709" y="172" class="k" fill="#18202B">PK</text>
+  <text x="745" y="172" class="f">_id</text>
+  <text x="1011" y="172" class="ty" text-anchor="end">ObjectId</text>
+  <rect x="696" y="179" width="328" height="22" fill="#F7F8FA"/>
+  <text x="709" y="194" class="k" fill="#17705C">UK</text>
+  <text x="745" y="194" class="f">email</text>
+  <text x="1011" y="194" class="ty" text-anchor="end">string</text>
+  <text x="745" y="216" class="f">name</text>
+  <text x="1011" y="216" class="ty" text-anchor="end">string</text>
+  <rect x="696" y="223" width="328" height="22" fill="#F7F8FA"/>
+  <text x="745" y="238" class="f">passwordHash</text>
+  <text x="1011" y="238" class="ty" text-anchor="end">argon2id</text>
+  <text x="745" y="260" class="f">role</text>
+  <text x="1011" y="260" class="ty" text-anchor="end">SUPER_ADMIN|ADMIN|VIEWER</text>
+  <rect x="696" y="267" width="328" height="22" fill="#F7F8FA"/>
+  <text x="745" y="282" class="f">status</text>
+  <text x="1011" y="282" class="ty" text-anchor="end">ACTIVE|DISABLED</text>
+  <text x="745" y="304" class="f">failedLoginCount</text>
+  <text x="1011" y="304" class="ty" text-anchor="end">int</text>
+  <rect x="696" y="311" width="328" height="22" fill="#F7F8FA"/>
+  <text x="745" y="326" class="f">lockedUntil</text>
+  <text x="1011" y="326" class="ty" text-anchor="end">date?</text>
+  <text x="745" y="348" class="f">lastLoginAt</text>
+  <text x="1011" y="348" class="ty" text-anchor="end">date?</text>
+  <rect x="696" y="355" width="328" height="22" fill="#F7F8FA"/>
+  <text x="745" y="370" class="f">passwordChangedAt</text>
+  <text x="1011" y="370" class="ty" text-anchor="end">date</text>
+  <text x="745" y="392" class="f">tokenVersion</text>
+  <text x="1011" y="392" class="ty" text-anchor="end">int</text>
+  <rect x="696" y="399" width="328" height="22" fill="#F7F8FA"/>
+  <text x="709" y="414" class="k" fill="#3E5299">FK</text>
+  <text x="745" y="414" class="f">createdBy</text>
+  <text x="1011" y="414" class="ty" text-anchor="end">→ users?</text>
+  <text x="745" y="436" class="f">createdAt / updatedAt</text>
+  <text x="1011" y="436" class="ty" text-anchor="end">date</text>
+</g>
+<g>
+  <rect x="245" y="110" width="330" height="320" rx="12" fill="#FFFFFF" stroke="#DCE1E8"/>
+  <path d="M245 122 a12 12 0 0 1 12 -12 h306 a12 12 0 0 1 12 12 v34 h-330 z" fill="#18202B"/>
+  <text x="261" y="131" class="t">sessions</text>
+  <text x="261" y="147" class="st">Refresh-token rotation</text>
+  <text x="259" y="172" class="k" fill="#18202B">PK</text>
+  <text x="295" y="172" class="f">_id</text>
+  <text x="561" y="172" class="ty" text-anchor="end">ObjectId</text>
+  <rect x="246" y="179" width="328" height="22" fill="#F7F8FA"/>
+  <text x="259" y="194" class="k" fill="#3E5299">FK</text>
+  <text x="295" y="194" class="f">userId</text>
+  <text x="561" y="194" class="ty" text-anchor="end">→ users</text>
+  <text x="259" y="216" class="k" fill="#17705C">UK</text>
+  <text x="295" y="216" class="f">tokenHash</text>
+  <text x="561" y="216" class="ty" text-anchor="end">sha256</text>
+  <rect x="246" y="223" width="328" height="22" fill="#F7F8FA"/>
+  <text x="295" y="238" class="f">familyId</text>
+  <text x="561" y="238" class="ty" text-anchor="end">uuid</text>
+  <text x="295" y="260" class="f">userAgent / ip</text>
+  <text x="561" y="260" class="ty" text-anchor="end">string</text>
+  <rect x="246" y="267" width="328" height="22" fill="#F7F8FA"/>
+  <text x="295" y="282" class="f">rememberMe</text>
+  <text x="561" y="282" class="ty" text-anchor="end">bool</text>
+  <text x="259" y="304" class="k" fill="#9A5B00">TTL</text>
+  <text x="295" y="304" class="f">expiresAt</text>
+  <text x="561" y="304" class="ty" text-anchor="end">date</text>
+  <rect x="246" y="311" width="328" height="22" fill="#F7F8FA"/>
+  <text x="295" y="326" class="f">lastUsedAt</text>
+  <text x="561" y="326" class="ty" text-anchor="end">date</text>
+  <text x="295" y="348" class="f">revokedAt</text>
+  <text x="561" y="348" class="ty" text-anchor="end">date?</text>
+  <rect x="246" y="355" width="328" height="22" fill="#F7F8FA"/>
+  <text x="295" y="370" class="f">revokedReason</text>
+  <text x="561" y="370" class="ty" text-anchor="end">enum?</text>
+  <text x="259" y="392" class="k" fill="#3E5299">FK</text>
+  <text x="295" y="392" class="f">replacedBySessionId</text>
+  <text x="561" y="392" class="ty" text-anchor="end">→ sessions?</text>
+  <rect x="246" y="399" width="328" height="22" fill="#F7F8FA"/>
+  <text x="295" y="414" class="f">createdAt</text>
+  <text x="561" y="414" class="ty" text-anchor="end">date</text>
+</g>
+<g>
+  <rect x="1145" y="110" width="330" height="320" rx="12" fill="#FFFFFF" stroke="#DCE1E8"/>
+  <path d="M1145 122 a12 12 0 0 1 12 -12 h306 a12 12 0 0 1 12 12 v34 h-330 z" fill="#18202B"/>
+  <text x="1161" y="131" class="t">auditlogs</text>
+  <text x="1161" y="147" class="st">Append-only activity trail</text>
+  <text x="1159" y="172" class="k" fill="#18202B">PK</text>
+  <text x="1195" y="172" class="f">_id</text>
+  <text x="1461" y="172" class="ty" text-anchor="end">ObjectId (cursor)</text>
+  <rect x="1146" y="179" width="328" height="22" fill="#F7F8FA"/>
+  <text x="1159" y="194" class="k" fill="#3E5299">FK</text>
+  <text x="1195" y="194" class="f">actorId</text>
+  <text x="1461" y="194" class="ty" text-anchor="end">→ users?</text>
+  <text x="1195" y="216" class="f">actorRole</text>
+  <text x="1461" y="216" class="ty" text-anchor="end">string</text>
+  <rect x="1146" y="223" width="328" height="22" fill="#F7F8FA"/>
+  <text x="1195" y="238" class="f">action</text>
+  <text x="1461" y="238" class="ty" text-anchor="end">patient.created …</text>
+  <text x="1195" y="260" class="f">entityType</text>
+  <text x="1461" y="260" class="ty" text-anchor="end">enum</text>
+  <rect x="1146" y="267" width="328" height="22" fill="#F7F8FA"/>
+  <text x="1195" y="282" class="f">entityId</text>
+  <text x="1461" y="282" class="ty" text-anchor="end">ObjectId</text>
+  <text x="1195" y="304" class="f">entityCode</text>
+  <text x="1461" y="304" class="ty" text-anchor="end">string?</text>
+  <rect x="1146" y="311" width="328" height="22" fill="#F7F8FA"/>
+  <text x="1195" y="326" class="f">summary</text>
+  <text x="1461" y="326" class="ty" text-anchor="end">string</text>
+  <text x="1195" y="348" class="f">changes[]</text>
+  <text x="1461" y="348" class="ty" text-anchor="end">{field, from, to}</text>
+  <rect x="1146" y="355" width="328" height="22" fill="#F7F8FA"/>
+  <text x="1195" y="370" class="f">requestId</text>
+  <text x="1461" y="370" class="ty" text-anchor="end">string</text>
+  <text x="1195" y="392" class="f">ip / userAgent</text>
+  <text x="1461" y="392" class="ty" text-anchor="end">string</text>
+  <rect x="1146" y="399" width="328" height="22" fill="#F7F8FA"/>
+  <text x="1159" y="414" class="k" fill="#9A5B00">TTL</text>
+  <text x="1195" y="414" class="f">createdAt</text>
+  <text x="1461" y="414" class="ty" text-anchor="end">365 days</text>
+</g>
+<g>
+  <rect x="40" y="560" width="330" height="430" rx="12" fill="#FFFFFF" stroke="#DCE1E8"/>
+  <path d="M40 572 a12 12 0 0 1 12 -12 h306 a12 12 0 0 1 12 12 v34 h-330 z" fill="#3E5299"/>
+  <text x="56" y="581" class="t">doctors</text>
+  <text x="56" y="597" class="st">Doctor records (soft delete)</text>
+  <text x="54" y="622" class="k" fill="#18202B">PK</text>
+  <text x="90" y="622" class="f">_id</text>
+  <text x="356" y="622" class="ty" text-anchor="end">ObjectId</text>
+  <rect x="41" y="629" width="328" height="22" fill="#F7F8FA"/>
+  <text x="54" y="644" class="k" fill="#17705C">UK</text>
+  <text x="90" y="644" class="f">code</text>
+  <text x="356" y="644" class="ty" text-anchor="end">DR-000001</text>
+  <text x="90" y="666" class="f">name</text>
+  <text x="356" y="666" class="ty" text-anchor="end">string</text>
+  <rect x="41" y="673" width="328" height="22" fill="#F7F8FA"/>
+  <text x="90" y="688" class="f">nameSortKey</text>
+  <text x="356" y="688" class="ty" text-anchor="end">normalized</text>
+  <text x="54" y="710" class="k" fill="#3E5299">FK</text>
+  <text x="90" y="710" class="f">specialization</text>
+  <text x="356" y="710" class="ty" text-anchor="end">→ taxonomies.key</text>
+  <rect x="41" y="717" width="328" height="22" fill="#F7F8FA"/>
+  <text x="90" y="732" class="f">hospital</text>
+  <text x="356" y="732" class="ty" text-anchor="end">string</text>
+  <text x="90" y="754" class="f">hospitalKey</text>
+  <text x="356" y="754" class="ty" text-anchor="end">normalized</text>
+  <rect x="41" y="761" width="328" height="22" fill="#F7F8FA"/>
+  <text x="90" y="776" class="f">phone</text>
+  <text x="356" y="776" class="ty" text-anchor="end">E.164</text>
+  <text x="54" y="798" class="k" fill="#17705C">UK</text>
+  <text x="90" y="798" class="f">email</text>
+  <text x="356" y="798" class="ty" text-anchor="end">unique if live</text>
+  <rect x="41" y="805" width="328" height="22" fill="#F7F8FA"/>
+  <text x="90" y="820" class="f">status</text>
+  <text x="356" y="820" class="ty" text-anchor="end">ACTIVE|ON_LEAVE|INACTIVE</text>
+  <text x="90" y="842" class="f">activePatientCount</text>
+  <text x="356" y="842" class="ty" text-anchor="end">int (denorm)</text>
+  <rect x="41" y="849" width="328" height="22" fill="#F7F8FA"/>
+  <text x="90" y="864" class="f">searchTokens[]</text>
+  <text x="356" y="864" class="ty" text-anchor="end">string</text>
+  <text x="90" y="886" class="f">version</text>
+  <text x="356" y="886" class="ty" text-anchor="end">int</text>
+  <rect x="41" y="893" width="328" height="22" fill="#F7F8FA"/>
+  <text x="90" y="908" class="f">isDeleted / deletedAt</text>
+  <text x="356" y="908" class="ty" text-anchor="end">bool / date?</text>
+  <text x="54" y="930" class="k" fill="#3E5299">FK</text>
+  <text x="90" y="930" class="f">deletedBy</text>
+  <text x="356" y="930" class="ty" text-anchor="end">→ users?</text>
+  <rect x="41" y="937" width="328" height="22" fill="#F7F8FA"/>
+  <text x="54" y="952" class="k" fill="#3E5299">FK</text>
+  <text x="90" y="952" class="f">createdBy / updatedBy</text>
+  <text x="356" y="952" class="ty" text-anchor="end">→ users</text>
+  <text x="90" y="974" class="f">createdAt / updatedAt</text>
+  <text x="356" y="974" class="ty" text-anchor="end">date</text>
+</g>
+<g>
+  <rect x="695" y="620" width="330" height="276" rx="12" fill="#FFFFFF" stroke="#DCE1E8"/>
+  <path d="M695 632 a12 12 0 0 1 12 -12 h306 a12 12 0 0 1 12 12 v34 h-330 z" fill="#5A6576"/>
+  <text x="711" y="641" class="t">assignments</text>
+  <text x="711" y="657" class="st">Doctor ↔ Patient (M:N + history)</text>
+  <text x="709" y="682" class="k" fill="#18202B">PK</text>
+  <text x="745" y="682" class="f">_id</text>
+  <text x="1011" y="682" class="ty" text-anchor="end">ObjectId</text>
+  <rect x="696" y="689" width="328" height="22" fill="#F7F8FA"/>
+  <text x="709" y="704" class="k" fill="#3E5299">FK</text>
+  <text x="745" y="704" class="f">doctorId</text>
+  <text x="1011" y="704" class="ty" text-anchor="end">→ doctors</text>
+  <text x="709" y="726" class="k" fill="#3E5299">FK</text>
+  <text x="745" y="726" class="f">patientId</text>
+  <text x="1011" y="726" class="ty" text-anchor="end">→ patients</text>
+  <rect x="696" y="733" width="328" height="22" fill="#F7F8FA"/>
+  <text x="745" y="748" class="f">status</text>
+  <text x="1011" y="748" class="ty" text-anchor="end">ACTIVE|ENDED</text>
+  <text x="745" y="770" class="f">assignedAt</text>
+  <text x="1011" y="770" class="ty" text-anchor="end">date</text>
+  <rect x="696" y="777" width="328" height="22" fill="#F7F8FA"/>
+  <text x="709" y="792" class="k" fill="#3E5299">FK</text>
+  <text x="745" y="792" class="f">assignedBy</text>
+  <text x="1011" y="792" class="ty" text-anchor="end">→ users</text>
+  <text x="745" y="814" class="f">endedAt</text>
+  <text x="1011" y="814" class="ty" text-anchor="end">date?</text>
+  <rect x="696" y="821" width="328" height="22" fill="#F7F8FA"/>
+  <text x="709" y="836" class="k" fill="#3E5299">FK</text>
+  <text x="745" y="836" class="f">endedBy</text>
+  <text x="1011" y="836" class="ty" text-anchor="end">→ users?</text>
+  <text x="745" y="858" class="f">endReason</text>
+  <text x="1011" y="858" class="ty" text-anchor="end">enum?</text>
+  <rect x="696" y="865" width="328" height="22" fill="#F7F8FA"/>
+  <text x="745" y="880" class="f">createdAt / updatedAt</text>
+  <text x="1011" y="880" class="ty" text-anchor="end">date</text>
+</g>
+<g>
+  <rect x="1350" y="560" width="330" height="584" rx="12" fill="#FFFFFF" stroke="#DCE1E8"/>
+  <path d="M1350 572 a12 12 0 0 1 12 -12 h306 a12 12 0 0 1 12 12 v34 h-330 z" fill="#17705C"/>
+  <text x="1366" y="581" class="t">patients</text>
+  <text x="1366" y="597" class="st">Patient records (soft delete)</text>
+  <text x="1364" y="622" class="k" fill="#18202B">PK</text>
+  <text x="1400" y="622" class="f">_id</text>
+  <text x="1666" y="622" class="ty" text-anchor="end">ObjectId</text>
+  <rect x="1351" y="629" width="328" height="22" fill="#F7F8FA"/>
+  <text x="1364" y="644" class="k" fill="#17705C">UK</text>
+  <text x="1400" y="644" class="f">code</text>
+  <text x="1666" y="644" class="ty" text-anchor="end">PT-000001</text>
+  <text x="1400" y="666" class="f">name</text>
+  <text x="1666" y="666" class="ty" text-anchor="end">string</text>
+  <rect x="1351" y="673" width="328" height="22" fill="#F7F8FA"/>
+  <text x="1400" y="688" class="f">nameSortKey</text>
+  <text x="1666" y="688" class="ty" text-anchor="end">normalized</text>
+  <text x="1400" y="710" class="f">dateOfBirth</text>
+  <text x="1666" y="710" class="ty" text-anchor="end">date</text>
+  <rect x="1351" y="717" width="328" height="22" fill="#F7F8FA"/>
+  <text x="1400" y="732" class="f">gender</text>
+  <text x="1666" y="732" class="ty" text-anchor="end">enum</text>
+  <text x="1400" y="754" class="f">phone</text>
+  <text x="1666" y="754" class="ty" text-anchor="end">E.164</text>
+  <rect x="1351" y="761" width="328" height="22" fill="#F7F8FA"/>
+  <text x="1400" y="776" class="f">email</text>
+  <text x="1666" y="776" class="ty" text-anchor="end">string?</text>
+  <text x="1400" y="798" class="f">bloodGroup</text>
+  <text x="1666" y="798" class="ty" text-anchor="end">enum?</text>
+  <rect x="1351" y="805" width="328" height="22" fill="#F7F8FA"/>
+  <text x="1400" y="820" class="f">address</text>
+  <text x="1666" y="820" class="ty" text-anchor="end">{…}?</text>
+  <text x="1364" y="842" class="k" fill="#3E5299">FK</text>
+  <text x="1400" y="842" class="f">condition</text>
+  <text x="1666" y="842" class="ty" text-anchor="end">→ taxonomies.key</text>
+  <rect x="1351" y="849" width="328" height="22" fill="#F7F8FA"/>
+  <text x="1400" y="864" class="f">severity</text>
+  <text x="1666" y="864" class="ty" text-anchor="end">LOW…CRITICAL</text>
+  <text x="1400" y="886" class="f">careStatus</text>
+  <text x="1666" y="886" class="ty" text-anchor="end">ADMITTED|OUTPATIENT|…</text>
+  <rect x="1351" y="893" width="328" height="22" fill="#F7F8FA"/>
+  <text x="1400" y="908" class="f">intakeDate</text>
+  <text x="1666" y="908" class="ty" text-anchor="end">date</text>
+  <text x="1400" y="930" class="f">dischargedAt</text>
+  <text x="1666" y="930" class="ty" text-anchor="end">date?</text>
+  <rect x="1351" y="937" width="328" height="22" fill="#F7F8FA"/>
+  <text x="1400" y="952" class="f">notes</text>
+  <text x="1666" y="952" class="ty" text-anchor="end">string?</text>
+  <text x="1364" y="974" class="k" fill="#3E5299">FK</text>
+  <text x="1400" y="974" class="f">doctorIds[]</text>
+  <text x="1666" y="974" class="ty" text-anchor="end">→ doctors (≤10, denorm)</text>
+  <rect x="1351" y="981" width="328" height="22" fill="#F7F8FA"/>
+  <text x="1400" y="996" class="f">activeDoctorCount</text>
+  <text x="1666" y="996" class="ty" text-anchor="end">int (denorm)</text>
+  <text x="1400" y="1018" class="f">searchTokens[]</text>
+  <text x="1666" y="1018" class="ty" text-anchor="end">string</text>
+  <rect x="1351" y="1025" width="328" height="22" fill="#F7F8FA"/>
+  <text x="1400" y="1040" class="f">version</text>
+  <text x="1666" y="1040" class="ty" text-anchor="end">int</text>
+  <text x="1400" y="1062" class="f">isDeleted / deletedAt</text>
+  <text x="1666" y="1062" class="ty" text-anchor="end">bool / date?</text>
+  <rect x="1351" y="1069" width="328" height="22" fill="#F7F8FA"/>
+  <text x="1364" y="1084" class="k" fill="#3E5299">FK</text>
+  <text x="1400" y="1084" class="f">deletedBy</text>
+  <text x="1666" y="1084" class="ty" text-anchor="end">→ users?</text>
+  <text x="1364" y="1106" class="k" fill="#3E5299">FK</text>
+  <text x="1400" y="1106" class="f">createdBy / updatedBy</text>
+  <text x="1666" y="1106" class="ty" text-anchor="end">→ users</text>
+  <rect x="1351" y="1113" width="328" height="22" fill="#F7F8FA"/>
+  <text x="1400" y="1128" class="f">createdAt / updatedAt</text>
+  <text x="1666" y="1128" class="ty" text-anchor="end">date</text>
+</g>
+<g>
+  <rect x="695" y="1010" width="330" height="232" rx="12" fill="#FFFFFF" stroke="#DCE1E8"/>
+  <path d="M695 1022 a12 12 0 0 1 12 -12 h306 a12 12 0 0 1 12 12 v34 h-330 z" fill="#9A5B00"/>
+  <text x="711" y="1031" class="t">taxonomies</text>
+  <text x="711" y="1047" class="st">Generic controlled vocabulary</text>
+  <text x="709" y="1072" class="k" fill="#18202B">PK</text>
+  <text x="745" y="1072" class="f">_id</text>
+  <text x="1011" y="1072" class="ty" text-anchor="end">ObjectId</text>
+  <rect x="696" y="1079" width="328" height="22" fill="#F7F8FA"/>
+  <text x="709" y="1094" class="k" fill="#17705C">UK</text>
+  <text x="745" y="1094" class="f">type + key</text>
+  <text x="1011" y="1094" class="ty" text-anchor="end">SPECIALIZATION|CONDITION</text>
+  <text x="745" y="1116" class="f">label</text>
+  <text x="1011" y="1116" class="ty" text-anchor="end">string</text>
+  <rect x="696" y="1123" width="328" height="22" fill="#F7F8FA"/>
+  <text x="745" y="1138" class="f">description</text>
+  <text x="1011" y="1138" class="ty" text-anchor="end">string?</text>
+  <text x="745" y="1160" class="f">isActive</text>
+  <text x="1011" y="1160" class="ty" text-anchor="end">bool</text>
+  <rect x="696" y="1167" width="328" height="22" fill="#F7F8FA"/>
+  <text x="745" y="1182" class="f">sortOrder</text>
+  <text x="1011" y="1182" class="ty" text-anchor="end">int</text>
+  <text x="709" y="1204" class="k" fill="#3E5299">FK</text>
+  <text x="745" y="1204" class="f">createdBy / updatedBy</text>
+  <text x="1011" y="1204" class="ty" text-anchor="end">→ users</text>
+  <rect x="696" y="1211" width="328" height="22" fill="#F7F8FA"/>
+  <text x="745" y="1226" class="f">createdAt / updatedAt</text>
+  <text x="1011" y="1226" class="ty" text-anchor="end">date</text>
+</g>
+<g>
+  <rect x="245" y="1180" width="330" height="100" rx="12" fill="#FFFFFF" stroke="#DCE1E8"/>
+  <path d="M245 1192 a12 12 0 0 1 12 -12 h306 a12 12 0 0 1 12 12 v34 h-330 z" fill="#9A5B00"/>
+  <text x="261" y="1201" class="t">counters</text>
+  <text x="261" y="1217" class="st">Atomic code sequences</text>
+  <text x="259" y="1242" class="k" fill="#18202B">PK</text>
+  <text x="295" y="1242" class="f">_id</text>
+  <text x="561" y="1242" class="ty" text-anchor="end">'doctor' | 'patient'</text>
+  <rect x="246" y="1249" width="328" height="22" fill="#F7F8FA"/>
+  <text x="295" y="1264" class="f">seq</text>
+  <text x="561" y="1264" class="ty" text-anchor="end">int</text>
+</g>
+<g transform="translate(40 1310)">
+  <text x="0" y="0" class="lh">How to read this</text>
+  <text x="0" y="24" class="lg"><tspan class="k" fill="#18202B">PK</tspan> primary key   <tspan class="k" fill="#3E5299">FK</tspan> reference   <tspan class="k" fill="#17705C">UK</tspan> unique   <tspan class="k" fill="#9A5B00">TTL</tspan> auto-expiring index   ? nullable / optional   [] array</text>
+  <text x="0" y="46" class="lg">Solid line: real reference, with cardinality at each end. Dashed line: denormalized copy, written only by the assignments service inside a transaction.</text>
+  <text x="0" y="68" class="lg">createdBy / updatedBy / deletedBy on doctors, patients and taxonomies reference users (lines omitted for clarity). Doctor ↔ patient is many-to-many through assignments.</text>
+</g>
+</svg>

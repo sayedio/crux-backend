@@ -129,24 +129,9 @@ the audit entry and invalidates the cached analytics, so the dashboard reflects 
 
 ### Data model
 
-```mermaid
-erDiagram
-  USERS ||--o{ SESSIONS : "signs in with"
-  USERS ||--o{ AUDIT_LOGS : performs
-  DOCTORS ||--o{ ASSIGNMENTS : has
-  PATIENTS ||--o{ ASSIGNMENTS : has
-  PATIENTS }o..o{ DOCTORS : "doctorIds cache of active assignments"
-  TAXONOMIES ||--o{ DOCTORS : "specialization key"
-  TAXONOMIES ||--o{ PATIENTS : "condition key"
+![Entity relationship diagram: eight collections, doctors and patients linked many-to-many through assignments](docs/er-diagram.svg)
 
-  USERS { string email UK string role string status int tokenVersion }
-  SESSIONS { objectId userId string tokenHash UK string familyId date expiresAt }
-  DOCTORS { string code UK string name string specialization string hospital string email UK string status int activePatientCount int version }
-  PATIENTS { string code UK string name string condition string severity string careStatus date intakeDate int activeDoctorCount int version }
-  ASSIGNMENTS { objectId doctorId objectId patientId date assignedAt date endedAt }
-  TAXONOMIES { string type string key UK string label boolean active }
-  AUDIT_LOGS { objectId actorId string action string entityType date createdAt }
-```
+The diagram is also available as [`docs/er-diagram.svg`](docs/er-diagram.svg). It lists all eight collections with every field.
 
 A partial unique index (`uniq_active_pair`) allows one active assignment per doctor and patient pair, while ended
 assignments stay as history.
