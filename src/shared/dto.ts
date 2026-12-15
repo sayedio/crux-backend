@@ -165,7 +165,7 @@ export interface AuditLogDto {
   id: string;
   action: string;
   entityType: string;
-  entityId: string;
+  entityId: string | null;
   entityCode: string | null;
   summary: string;
   actor: UserRef | null;

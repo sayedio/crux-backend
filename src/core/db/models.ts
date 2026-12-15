@@ -1,6 +1,7 @@
 import type { Model } from 'mongoose';
 import { CounterModel } from './counter.model';
 import { SessionModel } from '@/modules/auth/session.model';
+import { AuditLogModel } from '@/modules/audit/audit.model';
 import { AssignmentModel } from '@/modules/assignments/assignment.model';
 import { PatientModel } from '@/modules/patients/patient.model';
 import { DoctorModel } from '@/modules/doctors/doctor.model';
@@ -17,5 +18,6 @@ export function allModels(): Model<never>[] {
     DoctorModel,
     PatientModel,
     AssignmentModel,
+    AuditLogModel,
   ] as unknown as Model<never>[];
 }

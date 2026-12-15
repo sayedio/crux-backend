@@ -1,5 +1,6 @@
 import { bumpNamespace, CACHE_NS } from '@/core/cache';
 import { eventBus } from '@/core/events/event-bus';
+import { registerAuditListeners, resetAuditListenersForTests } from './audit/audit.listener';
 
 let registered = false;
 
@@ -7,6 +8,7 @@ let registered = false;
 export function registerEventListeners(): void {
   if (registered) return;
   registered = true;
+  registerAuditListeners();
 
   // ---- cache invalidation: bump namespace versions (O(1), works for any key under the namespace) ----
   eventBus.on('taxonomy.changed', async () => {
@@ -33,5 +35,6 @@ export function registerEventListeners(): void {
 /** Test helper: lets a fresh module graph re-register. */
 export function resetListenersForTests(): void {
   registered = false;
+  resetAuditListenersForTests();
   eventBus.clear();
 }

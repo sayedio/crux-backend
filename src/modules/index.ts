@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { auditRoutes } from './audit';
 import { authRoutes } from './auth';
 import { doctorRoutes, setLinkedDoctorIdsProvider } from './doctors';
 import { patientRepository, patientRoutes } from './patients';
@@ -17,6 +18,7 @@ const modules: ModuleDefinition[] = [
   { path: '/taxonomies', router: taxonomyRoutes },
   { path: '/doctors', router: doctorRoutes },
   { path: '/patients', router: patientRoutes },
+  { path: '/audit-logs', router: auditRoutes },
 ];
 
 // Cross-module wiring (kept here so doctors/taxonomies never import patients directly).
