@@ -13,6 +13,7 @@ import { httpLogger } from '@/middlewares/http-logger';
 import { notFound } from '@/middlewares/not-found';
 import { globalLimiter } from '@/middlewares/rate-limit';
 import { requestId } from '@/middlewares/request-id';
+import { homeRoutes } from '@/modules/home/home.routes';
 import { liveRoutes, readyRoutes } from '@/modules/health/health.routes';
 import { apiRouter } from '@/modules';
 import { registerEventListeners } from '@/modules/listeners';
@@ -46,6 +47,9 @@ export function createApp(options: CreateAppOptions = {}): Express {
   app.use(express.json({ limit: LIMITS.JSON_BODY }));
   app.use(cookieParser());
   app.use(globalLimiter);
+
+  // Public landing route (no database).
+  app.use('/', homeRoutes);
 
   // Public health endpoints. Liveness needs no database.
   app.use(`${API_PREFIX}/health/live`, liveRoutes);
