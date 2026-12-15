@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { authRoutes } from './auth';
+import { userRoutes } from './users';
 
 export interface ModuleDefinition {
   path: `/${string}`;
@@ -9,6 +10,7 @@ export interface ModuleDefinition {
 /** Adding a feature = new module folder + one line here. */
 const modules: ModuleDefinition[] = [
   { path: '/auth', router: authRoutes },
+  { path: '/users', router: userRoutes },
 ];
 
 export const apiRouter = Router();
