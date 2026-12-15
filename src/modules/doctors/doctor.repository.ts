@@ -59,10 +59,11 @@ export const doctorRepository = {
     DoctorModel.findById(id).session(session).lean<DoctorRecord>().exec(),
 
   /** Summaries for many doctors in ONE query (no N+1, no populate). */
-  findSummariesByIds: (ids: Types.ObjectId[]) =>
+  findSummariesByIds: (ids: Types.ObjectId[], opts: { withDeleted?: boolean } = {}) =>
     ids.length === 0
       ? Promise.resolve([] as DoctorSummaryRecord[])
       : DoctorModel.find({ _id: { $in: ids } }, DOCTOR_SUMMARY_PROJECTION)
+          .setOptions({ withDeleted: opts.withDeleted === true })
           .lean<DoctorSummaryRecord[]>()
           .exec(),
 

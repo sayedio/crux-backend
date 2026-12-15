@@ -4,7 +4,7 @@ import { AppError } from '@/core/errors/app-error';
 import { validate } from '@/middlewares/validate';
 import { z } from 'zod';
 import { ERROR_CODES } from '@/shared';
-import { request, startTestApp, stopTestApp } from './helpers';
+import { Client, request, startTestApp, stopTestApp } from './helpers';
 
 let app: Express;
 
@@ -80,7 +80,9 @@ describe('error handling', () => {
     expect(res.body.stack).toBeUndefined();
   });
   it('validation failure → 422 with per-field details', async () => {
-    const res = await request(app).post('/api/v1/_test/validate').send({ name: 'a', extra: 1 });
+    const client = new Client(app);
+    await client.get('/api/v1/auth/csrf');
+    const res = await client.post('/api/v1/_test/validate', { name: 'a', extra: 1 });
     expect(res.status).toBe(422);
     expect(res.body.error.code).toBe('VALIDATION_FAILED');
     const fields = res.body.error.details.map((d: { field: string }) => d.field);
@@ -88,7 +90,9 @@ describe('error handling', () => {
     expect(res.body.error.details[0].location).toBe('body');
   });
   it('validation passes and coerces', async () => {
-    const res = await request(app).post('/api/v1/_test/validate').send({ name: 'ab', age: '5' });
+    const client = new Client(app);
+    await client.get('/api/v1/auth/csrf');
+    const res = await client.post('/api/v1/_test/validate', { name: 'ab', age: '5' });
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ name: 'ab', age: 5 });
   });

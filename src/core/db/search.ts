@@ -61,7 +61,7 @@ export function buildDoctorSearchTokens(d: {
 
 export function buildPatientSearchTokens(p: {
   name: string;
-  email?: string | null;
+  email?: string | null | undefined;
   phone: string;
   code: string;
 }): string[] {

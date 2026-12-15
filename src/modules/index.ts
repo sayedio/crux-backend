@@ -1,7 +1,8 @@
 import { Router } from 'express';
 import { authRoutes } from './auth';
-import { doctorRoutes } from './doctors';
-import { taxonomyRoutes } from './taxonomies';
+import { doctorRoutes, setLinkedDoctorIdsProvider } from './doctors';
+import { patientRepository, patientRoutes } from './patients';
+import { registerTaxonomyUsage, taxonomyRoutes } from './taxonomies';
 import { userRoutes } from './users';
 
 export interface ModuleDefinition {
@@ -15,7 +16,12 @@ const modules: ModuleDefinition[] = [
   { path: '/users', router: userRoutes },
   { path: '/taxonomies', router: taxonomyRoutes },
   { path: '/doctors', router: doctorRoutes },
+  { path: '/patients', router: patientRoutes },
 ];
+
+// Cross-module wiring (kept here so doctors/taxonomies never import patients directly).
+setLinkedDoctorIdsProvider((patientId) => patientRepository.findDoctorIds(patientId));
+registerTaxonomyUsage('CONDITION', (key) => patientRepository.countByCondition(key));
 
 export const apiRouter = Router();
 for (const m of modules) apiRouter.use(m.path, m.router);

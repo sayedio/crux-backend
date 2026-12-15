@@ -193,7 +193,8 @@ export function createDoctorService(deps: DoctorServiceDeps) {
         if (!entry) byKey.set(h._id.key, { count: h.count, label: h._id.label, labelCount: h.count });
         else {
           entry.count += h.count;
-          if (h.count > entry.labelCount) {
+          // most frequent spelling wins; ties resolve alphabetically so the label is stable across runs
+          if (h.count > entry.labelCount || (h.count === entry.labelCount && h._id.label < entry.label)) {
             entry.label = h._id.label;
             entry.labelCount = h.count;
           }
