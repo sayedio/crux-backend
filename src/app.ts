@@ -5,6 +5,7 @@ import express, { type Express } from 'express';
 import helmet from 'helmet';
 import { API_PREFIX, LIMITS } from '@/config/constants';
 import { corsOrigins, env } from '@/config/env';
+import { csrfProtection } from '@/middlewares/csrf-protection';
 import { errorHandler } from '@/middlewares/error-handler';
 import { ensureDb } from '@/middlewares/ensure-db';
 import { httpLogger } from '@/middlewares/http-logger';
@@ -47,7 +48,7 @@ export function createApp(options: CreateAppOptions = {}): Express {
   app.use(ensureDb);
   app.use(`${API_PREFIX}/health/ready`, readyRoutes);
 
-  app.use(API_PREFIX, apiRouter);
+  app.use(API_PREFIX, csrfProtection, apiRouter);
 
   options.beforeNotFound?.(app);
 
