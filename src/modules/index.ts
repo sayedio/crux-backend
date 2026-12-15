@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { analyticsRoutes } from './analytics';
 import { auditRoutes } from './audit';
 import { authRoutes } from './auth';
 import { doctorRoutes, setLinkedDoctorIdsProvider } from './doctors';
@@ -18,6 +19,7 @@ const modules: ModuleDefinition[] = [
   { path: '/taxonomies', router: taxonomyRoutes },
   { path: '/doctors', router: doctorRoutes },
   { path: '/patients', router: patientRoutes },
+  { path: '/analytics', router: analyticsRoutes },
   { path: '/audit-logs', router: auditRoutes },
 ];
 
