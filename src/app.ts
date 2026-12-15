@@ -14,6 +14,7 @@ import { globalLimiter } from '@/middlewares/rate-limit';
 import { requestId } from '@/middlewares/request-id';
 import { liveRoutes, readyRoutes } from '@/modules/health/health.routes';
 import { apiRouter } from '@/modules';
+import { registerEventListeners } from '@/modules/listeners';
 
 /** Builds the Express app without listening, so tests (supertest) and Vercel can use it directly. */
 export interface CreateAppOptions {
@@ -22,6 +23,7 @@ export interface CreateAppOptions {
 }
 
 export function createApp(options: CreateAppOptions = {}): Express {
+  registerEventListeners();
   const app = express();
 
   app.disable('x-powered-by');

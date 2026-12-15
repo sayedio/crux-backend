@@ -1,5 +1,7 @@
 import { Router } from 'express';
 import { authRoutes } from './auth';
+import { doctorRoutes } from './doctors';
+import { taxonomyRoutes } from './taxonomies';
 import { userRoutes } from './users';
 
 export interface ModuleDefinition {
@@ -11,6 +13,8 @@ export interface ModuleDefinition {
 const modules: ModuleDefinition[] = [
   { path: '/auth', router: authRoutes },
   { path: '/users', router: userRoutes },
+  { path: '/taxonomies', router: taxonomyRoutes },
+  { path: '/doctors', router: doctorRoutes },
 ];
 
 export const apiRouter = Router();

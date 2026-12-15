@@ -74,6 +74,23 @@ export function buildPatientSearchTokens(p: {
   ]);
 }
 
+/**
+ * Prefix regex for one term. Phone-like digit strings with a leading zero (local format, e.g. 01712345678)
+ * also match the international digits (8801712345678 / last-10 1712345678) by making the zero optional.
+ */
+function termRegex(term: string): RegExp {
+  if (/^0\d{7,}$/.test(term)) return new RegExp(`^0*${escapeRegex(term.replace(/^0+/, ''))}`);
+  return new RegExp(`^${escapeRegex(term)}`);
+}
+
+/** Whitespace-separated terms; anything containing "@" is kept whole so partial emails match the email token. */
+function searchTerms(q: string): string[] {
+  return normalizeText(q)
+    .split(' ')
+    .flatMap((part) => (part.includes('@') ? [part.replace(/[^a-z0-9@._+-]/g, '')] : words(part)))
+    .filter(Boolean);
+}
+
 const CODE_QUERY = /^(DR|PT)-?(\d{1,6})$/i;
 
 /**
@@ -90,7 +107,8 @@ export function searchFilter(q: string | undefined): Record<string, unknown> {
     const prefix = (codeMatch[1] ?? '').toUpperCase();
     return { code: `${prefix}-${(codeMatch[2] ?? '').padStart(6, '0')}` };
   }
-  const terms = words(trimmed).slice(0, LIMITS.MAX_SEARCH_TERMS);
-  if (terms.length === 0) return {};
-  return { searchTokens: { $all: terms.map((t) => new RegExp(`^${escapeRegex(t)}`)) } };
+  const terms = searchTerms(trimmed).slice(0, LIMITS.MAX_SEARCH_TERMS);
+  // Punctuation-only input matches nothing (rather than everything).
+  if (terms.length === 0) return { searchTokens: { $in: [] } };
+  return { searchTokens: { $all: terms.map(termRegex) } };
 }
