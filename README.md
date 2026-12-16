@@ -9,7 +9,8 @@
 
 Crux Doctor Tracker is my submission for the Doctor Tracker full-stack assessment. This repository is the
 **backend**: a standalone Express 5 + TypeScript REST API on MongoDB (Mongoose). The Next.js web client lives in its
-own repository (see [Related repositories](#related-repositories)).
+own repository, [sayedio/crux-client](https://github.com/sayedio/crux-client) (see
+[Related repositories](#related-repositories)).
 
 ## Description
 
@@ -181,8 +182,8 @@ overwriting.
 
 ## Visual evidence
 
-This repository is the API, so the interface screenshots (desktop and mobile, light and dark) are in the web client's
-README. A real list response from the deployed API looks like this:
+This repository is the API, so the interface screenshots (desktop and mobile, light and dark) are in the
+[web client's README](https://github.com/sayedio/crux-client#visual-evidence). A real list response from the deployed API looks like this:
 
 ```http
 GET /api/v1/patients?severity=CRITICAL&perPage=2
@@ -222,4 +223,5 @@ The reviewer credentials for the deployed instance are included in the submissio
 
 ## Related repositories
 
-- **Web client:** the Next.js 16 app that consumes this API, with the design system, screenshots and its own README.
+- **Web client:** [sayedio/crux-client](https://github.com/sayedio/crux-client), the Next.js 16 app that consumes this API, with the design system, screenshots and its own README.
+- **API (this repository):** [sayedio/crux-backend](https://github.com/sayedio/crux-backend).
