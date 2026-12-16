@@ -7,7 +7,7 @@
 
 # Crux Doctor Tracker: API
 
-Crux Doctor Tracker is my submission for the Doctor Tracker full-stack assessment. This repository is the
+Crux Doctor Tracker manages doctors, patients and the assignments between them. This repository is the
 **backend**: a standalone Express 5 + TypeScript REST API on MongoDB (Mongoose). The Next.js web client lives in its
 own repository, [sayedio/crux-client](https://github.com/sayedio/crux-client) (see
 [Related repositories](#related-repositories)).
@@ -219,7 +219,7 @@ Created by `npm run user:super-admin` and `npm run db:seed` from the `SEED_*` va
 | Admin | `admin@example.com` | `SEED_DEMO_ADMIN_PASSWORD` |
 | Viewer | `viewer@example.com` | `SEED_DEMO_VIEWER_PASSWORD` |
 
-The reviewer credentials for the deployed instance are included in the submission message.
+The demo accounts above are available on the deployed instance; their passwords are set through the `SEED_*` variables.
 
 ## Related repositories
 
